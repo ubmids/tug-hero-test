@@ -4,23 +4,41 @@ Filled in from Flagsmith's own results pages and `npm run export`, following
 [PREREG.md](PREREG.md). Numbers are copied exactly as Flagsmith shows them. Simulated stages
 are labelled as simulated and are never mixed with real visitors.
 
-Status: **Stage C running** since Thursday 26 November 2026, 19:25 UTC. Nothing below is a result yet.
+Status: **Stages A and B passed** (simulated, 28 Nov 2026). **Stage C running** since Thursday 26 November 2026, 19:25 UTC.
 
 ## Stage A: A/A check (simulated, Simulation environment)
 
-- Run: _(simulator run id, date)_
-- Simulator tally: _(paste from `sim/out/`)_
-- Flagsmith results: _(paste the table from `npm run export -- --env <simulation key> --experiment "Stage A" --tally sim/out/<file>.json`)_
-- Screenshot: _(docs/img/stage-a.png)_
-- Passed? _(yes / no, against the expectation in PREREG.md section 7)_
+- Run: `A-20261128T170641Z`, 28 Nov 2026 17:06 UTC, seed 101. Flagsmith experiment "Stage A" (id 1736), Simulation environment only.
+- Simulator tally (`sim/out/stage-A-20261128T170641Z.json`): control 504 exposures, 31 clicks (6.15%); teardown 496 exposures, 24 clicks (4.84%). Not enrolled 0, errors 0.
+- Flagsmith results, read from its results page at 17:07 UTC (copied exactly as shown):
+
+  | Variant | Exposures | Occurrence rate | Delta | 95% credible interval | Win probability |
+  |---|---|---|---|---|---|
+  | Control | 504 | 6.2% | baseline | baseline | 85% |
+  | teardown | 496 | 4.8% | -21.3% | [-62.1%, 19.5%] | 15% |
+
+  No sample ratio warning was shown. Flagsmith's banner reads "Control is the winner" (85% chance to be best); see the note below.
+- Counts check: Flagsmith's exposures (504 / 496) equal the tally exactly, and its rates match the tally's clicks (31/504 = 6.2%, 24/496 = 4.8%).
+- Screenshot: `docs/img/stage-a.png`
+- Passed? **Yes.** Against PREREG.md section 7: teardown's chance to beat control is 15%, inside the 5% to 95% band, so there is no winner under the pre-registered rule; the interval crosses zero; no sample ratio warning; counts equal. Flagsmith's own banner calls control "the winner" at 85%, which is below the 95% bar this test set in advance, so it is not read as a winner. A 4.8% vs 6.2% split from identical 6% arms is ordinary noise at 500 per arm.
 
 ## Stage B: planted effect (simulated, Simulation environment)
 
-- Run: _(simulator run id, date)_
-- Simulator tally: _(paste)_
-- Flagsmith results: _(paste)_
-- Screenshot: _(docs/img/stage-b.png)_
-- Passed? _(yes / no)_
+- Run: `B-20261128T172743Z`, 28 Nov 2026 17:27 UTC, seed 202. Flagsmith experiment "Stage B" (id 1743), Simulation environment only.
+- Simulator tally (`sim/out/stage-B-20261128T172743Z.json`): control 1,519 exposures, 80 clicks (5.27%); teardown 1,481 exposures, 135 clicks (9.12%). Not enrolled 0, errors 0.
+- Flagsmith results, read from its results page at 17:29 UTC:
+
+  | Variant | Exposures | Occurrence rate | Delta | 95% credible interval | Win probability |
+  |---|---|---|---|---|---|
+  | Control | 1,519 | 5.3% | baseline | baseline | < 1% |
+  | teardown | 1,481 | 9.1% | +73.1% | [26.8%, 119.3%] | > 99% |
+
+  No sample ratio warning was shown.
+- Counts check: exposures (1,519 / 1,481) equal the tally exactly; rates match (80/1,519 = 5.3%, 135/1,481 = 9.1%).
+- Screenshot: `docs/img/stage-b.png`
+- Passed? **Yes.** Teardown's chance to beat control is above 99% (bar: 95%), the interval [26.8%, 119.3%] excludes zero and contains the planted +80%, no sample ratio warning, counts equal.
+
+**How the Flagsmith numbers were read.** `scripts/export.ts` needs an organisation Admin API key, which this project does not have, so the Stage A and B numbers above were copied by hand from Flagsmith's results pages, and the screenshots are the record. The tally comparison was done by hand against the simulator's files. Both stages ran on 28 Nov 2026 (planned for that day). Both experiments were ended afterwards with control served in Simulation; Production experiment 724 was not touched.
 
 ## Stage C: real visitors on tughq.com (Production environment)
 

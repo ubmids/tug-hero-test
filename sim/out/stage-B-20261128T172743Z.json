@@ -1,0 +1,33 @@
+{
+  "run": "B-20261128T172743Z",
+  "stage": "B",
+  "name": "Planted effect: teardown arm clicks more often",
+  "dryRun": false,
+  "preRegisteredVisitors": 3000,
+  "visitors": 3000,
+  "seed": 202,
+  "clickRate": {
+    "control": 0.05,
+    "teardown": 0.09
+  },
+  "arms": [
+    {
+      "arm": "control",
+      "exposures": 1519,
+      "clicks": 80,
+      "observed": 0.052666227781435156,
+      "planted": 0.05
+    },
+    {
+      "arm": "teardown",
+      "exposures": 1481,
+      "clicks": 135,
+      "observed": 0.09115462525320729,
+      "planted": 0.09
+    }
+  ],
+  "notEnrolled": 0,
+  "errors": 0,
+  "expect": "Teardown wins: chance to beat control above 95%, the interval excludes zero and contains the planted lift of +80%, and Flagsmith's counts equal this run's tally.",
+  "finishedAt": "2026-11-28T17:28:41.885Z"
+}

@@ -1,0 +1,33 @@
+{
+  "run": "A-20261128T170641Z",
+  "stage": "A",
+  "name": "A/A check: both arms identical",
+  "dryRun": false,
+  "preRegisteredVisitors": 1000,
+  "visitors": 1000,
+  "seed": 101,
+  "clickRate": {
+    "control": 0.06,
+    "teardown": 0.06
+  },
+  "arms": [
+    {
+      "arm": "control",
+      "exposures": 504,
+      "clicks": 31,
+      "observed": 0.061507936507936505,
+      "planted": 0.06
+    },
+    {
+      "arm": "teardown",
+      "exposures": 496,
+      "clicks": 24,
+      "observed": 0.04838709677419355,
+      "planted": 0.06
+    }
+  ],
+  "notEnrolled": 0,
+  "errors": 0,
+  "expect": "No winner: chance to beat control between 5% and 95%, the interval crosses zero, no sample ratio warning, and Flagsmith's counts equal this run's tally.",
+  "finishedAt": "2026-11-28T17:07:02.474Z"
+}
