@@ -1,7 +1,6 @@
 # Submission text
 
-For the WeMakeDevs Toggle Wars form. Fields in square brackets get filled on Sunday from
-RESULTS.md; nothing else changes.
+For the WeMakeDevs Toggle Wars form. Result line filled from RESULTS.md at the Sunday snapshot.
 
 **Project name:** Testing the test: a pre-registered A/B test on tughq.com
 
@@ -11,7 +10,7 @@ RESULTS.md; nothing else changes.
 
 **Repository:** https://github.com/ubmids/tug-hero-test
 
-**Demo video:** [YouTube link]
+**Demo video:** https://youtu.be/W0F3yHRDtGo
 
 **One line:** One real experiment on a live product's home page, pre-registered, checked with an
 A/A test and a planted effect first, and reported exactly as Flagsmith shows it.
@@ -40,7 +39,7 @@ environment: an A/A run, where Flagsmith should find nothing, and a planted 5% v
 should find the effect. In both, Flagsmith's counts must match what the simulator sent. Stage C is
 real visitors on tughq.com.
 
-Result at the Sunday snapshot: [verdict and counts exactly as in RESULTS.md]. The site is
+Result at the Sunday snapshot (29 November, 07:00 UTC): underpowered. Flagsmith enrolled 4 real page views, 3 on control and 1 on the teardown hero, against the 430 per arm the plan requires, and it shows no rate or interval yet ("Collecting data"). As registered, no lift is claimed. The site is
 pre-launch, so this was always likely to be underpowered, and the write-up says so rather than
 claiming a lift. The experiment keeps running until it reaches the minimum sample or 31 January
 2027.

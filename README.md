@@ -17,7 +17,7 @@ main button than the current hero, which leads with the product promise?
 
 - Plan, written before any data: [PREREG.md](PREREG.md)
 - What happened: [RESULTS.md](RESULTS.md)
-- Demo video: _(link added at submission)_
+- Demo video: https://youtu.be/W0F3yHRDtGo
 
 **About the code.** The production site is closed source. This repository publishes only the
 experiment code, copied as it runs on tughq.com (`lib/experiments/`,
