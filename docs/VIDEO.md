@@ -35,3 +35,11 @@ spoken or captioned unless Flagsmith shows it and PREREG.md's minimum sample is 
 - Captions: white on a dark bar, 40 px, one line where possible, on screen at least 3 s each.
 - Music: none, or a quiet CC0 track. No stock footage.
 - Before upload, check every caption for the banned words list and for dashes.
+
+## Rendered cut (29 Nov 2026)
+
+`python3 scripts/make_video.py out/demo.mp4` builds a 2 min 16 s cut from the real screenshots in
+`docs/img` and text cards taken from PREREG.md and `hero-server.ts`, with the captions above and a
+SIMULATED label on stages A and B. The devtools shot (1:10 to 1:25) is replaced by a caption on the
+code card, since the screen was not recorded. Upload `out/demo.mp4` to YouTube (unlisted) under
+Subomi's account and add the link to the README and the submission.
