@@ -4,7 +4,7 @@ Filled in from Flagsmith's own results pages and `npm run export`, following
 [PREREG.md](PREREG.md). Numbers are copied exactly as Flagsmith shows them. Simulated stages
 are labelled as simulated and are never mixed with real visitors.
 
-Status: **Stages A and B passed** (simulated, 28 Nov 2026). **Stage C running** since Thursday 26 November 2026, 19:25 UTC.
+Status: **Stages A and B passed** (simulated, 28 Nov 2026). **Stage C at the hackathon snapshot (29 Nov 07:00 UTC): underpowered**, 4 enrolled page views; it keeps running.
 
 ## Stage A: A/A check (simulated, Simulation environment)
 
@@ -44,11 +44,17 @@ Status: **Stages A and B passed** (simulated, 28 Nov 2026). **Stage C running** 
 
 - Live from: Thursday 26 November 2026, 19:25 UTC (Flagsmith experiment id 724, "tughq.com hero: product promise vs free teardown", Production, 100% rollout, 50/50, primary metric Hero CTA click, expected direction increase)
 - Snapshot for the hackathon: Sunday 29 November 2026, 07:00 UTC
-- Flagsmith results at the snapshot: _(paste the export table)_
-- Screenshot: _(docs/img/stage-c.png)_
-- Verdict under PREREG.md section 5: _(one of: teardown better, teardown worse, no clear
-  difference, underpowered; this entry demonstrates the method)_
-- What happens next: _(ship, keep control, or keep running until 430 per arm or 31 January 2027)_
+- Flagsmith results at the snapshot, read from its results page at 07:01 UTC (exposures recomputed with "Compute now" first):
+
+  | | Control | teardown |
+  |---|---|---|
+  | Page views enrolled (exposures) | 3 | 1 |
+  | Occurrence rate, delta, interval, win probability | not shown | not shown ("Collecting data...") |
+
+  Users enrolled: 4 in total. Flagsmith shows no rate, lift or interval: it withholds a result below 50 identities and 5 conversions per arm. No result is claimed here.
+- Screenshot: `docs/img/stage-c.png`
+- Verdict under PREREG.md section 5: **Underpowered; this entry demonstrates the method.** Both arms are far below the 430 exposures each that a decision needs (3 and 1). As registered, no lift is claimed.
+- What happens next: the experiment keeps running in Production (not ended) until both arms reach 430 exposures or until 31 January 2027, whichever comes first; then the final result is added below under outcome 1, 2, 3 or 4. Everyone keeps seeing a 50/50 split until then; the kill switch is unchanged.
 
 ## Deviations from the plan
 
